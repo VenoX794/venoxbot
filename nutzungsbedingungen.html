@@ -119,7 +119,7 @@
       <li><strong>a) Chat-Nachrichten.</strong> Der Bot erhält technisch alle Nachrichten in Kanälen, in denen er aktiv ist. <strong>Er wertet nur Befehle aus, zum Beispiel <code>!ask</code> (auch für die Minispiele) und <code>!info</code>.</strong> Alle anderen Nachrichten werden sofort verworfen und nicht gespeichert.</li>
       <li><strong>b) Deine Frage.</strong> Der Text deiner Frage wird zur Beantwortung an einen KI-Anbieter geschickt (siehe Punkt 5). Ein Benutzername wird dabei nicht mitgeschickt. Bis zur Antwort wartet die Frage gegebenenfalls kurz in einer Warteschlange im Arbeitsspeicher. Befehle für Minispiele gehen nicht an den KI-Anbieter.</li>
       <li><strong>c) Benutzerkennung für Pause und Minispiele.</strong> Damit pro Person eine Pause gilt und Minispiele wie Duell oder Quiz funktionieren, merkt sich der Bot kurzzeitig deinen Twitch-Namen bzw. deine Discord-Kennung, beim Duell auch die des Gegners. Das geschieht nur im Arbeitsspeicher und endet spätestens, wenn der Bot neu gestartet wird. Gewinnst du ein Spiel, gilt zusätzlich Punkt i.</li>
-      <li><strong>d) Zähler.</strong> Der Bot speichert den Zeitpunkt jeder Anfrage, auf Twitch zusätzlich die Anzahl der verbrauchten Tokens. Das dient den Tageslimits. Fragetext und Namen werden dabei nicht gespeichert. Einträge, die älter als 24 Stunden sind, werden bei der nächsten Anfrage entfernt.</li>
+      <li><strong>d) Zähler.</strong> Der Bot speichert den Zeitpunkt jeder Anfrage, auf Twitch zusätzlich die Anzahl der verbrauchten Tokens. Das dient den Tageslimits. Fragetext und Namen werden dabei nicht gespeichert. Einträge, die älter als 24 Stunden sind, werden bei der nächsten Anfrage entfernt. Für den Tagesanteil pro Kanal zählt der Bot außerdem nur im Arbeitsspeicher, wie viele KI-Anfragen und Tokens in den letzten 24 Stunden aus welchem Kanal bzw. Discord-Server kamen, ohne Namen und Fragen. Nach einem Neustart beginnt diese Zählung neu.</li>
       <li><strong>e) Protokoll.</strong> Während der Bot läuft, gibt er Meldungen aus, darunter deinen Namen, deine Frage und die Antwort. Das dient der Fehlersuche. Der Bot legt dafür keine eigene Datei an. Die Meldungen erscheinen in der Konsole des Rechners, auf dem der Bot läuft, bzw. im Systemprotokoll, wenn er als Dienst läuft. Wie lange sie dort bleiben, richtet sich nach den Einstellungen dieses Rechners.</li>
       <li><strong>f) Kanalliste und Einstellungen.</strong> Lädt ein Streamer den Bot ein, werden seine Twitch-Kanalkennung und sein Kanalname gespeichert, bis er den Bot mit <code>!leave</code> wieder aus seinem Kanal entfernt. Pause- und Abklingzeit-Einstellungen sowie die Einstellung, ob die Minispiele an oder aus sind und ob dein Kanal in der öffentlichen Streamer-Liste erscheint, bleiben auch danach gespeichert. Eigene Befehle (<code>!ask befehl add</code>) werden mit Name, Text, Mod-Schalter, Ein/Aus-Schalter und Zähler gespeichert, beim Bot und auf der Befehle-Website (Punkt 3m), bis ein Streamer oder Moderator sie löscht oder der Bot den Kanal bzw. Discord-Server verlässt. Wer einen Befehl angelegt hat oder aufruft, wird dabei nicht gespeichert. Eine Löschung kannst du unter der Kontaktadresse in Punkt 1 verlangen.</li>
       <li><strong>g) Bestätigung auf der Infoseite.</strong> Bestätigst du unten die Nutzungsbedingungen, speichert nur dein eigener Browser einen Vermerk mit dem Stand der Bedingungen (im lokalen Speicher des Browsers). Er wird nicht an uns übertragen und dient nur dazu, dass du die Befehle-Seite öffnen kannst, ohne jedes Mal neu zu bestätigen. Du kannst ihn jederzeit löschen, indem du die Websitedaten in deinem Browser löschst.</li>
@@ -170,7 +170,7 @@
     <p>Der Bot richtet sich an die Nutzer von Twitch und Discord. Es gelten deren Altersgrenzen.</p>
 
     <h3>10. Änderungen</h3>
-    <p>Diese Erklärung kann angepasst werden. Stand: 05.12.2026.</p>
+    <p>Diese Erklärung kann angepasst werden. Stand: 11.12.2026.</p>
   </section>
 
   <section id="bestaetigen">
@@ -196,7 +196,7 @@
 <script>
 (function () {
   // Stand der Bedingungen. Wird er geändert, muss man neu bestätigen.
-  var STAND = "2026-12-05-3";
+  var STAND = "2026-12-11-1";
   var KEY = "venoxbot-bedingungen";
   var agree = document.getElementById("agree");
   var go = document.getElementById("go");
